@@ -44,28 +44,19 @@
           url: url,
           success: function(data)
           {
-            let issues= [];
-            data.forEach(function(ele) {
-              console.log(ele);
-              let openstatus;
-              (ele.open) ? openstatus = 'open' : openstatus = 'closed';
-              let single = [
-                '<div class="issue '+openstatus+'">',
-                '<p class="id">id: '+ele._id+'</p>',
-                '<h3>'+ele.issue_title+' -  ('+openstatus+')</h3>',
-                '<br>',
-                '<p>'+ele.issue_text+'</p>',
-                '<p>'+ele.status_text+'</p>',
-                '<br>',
-                '<p class="id"><b>Created by:</b> '+ele.created_by+'  <b>Assigned to:</b> '+ele.assigned_to,
-                '<p class="id"><b>Created on:</b> '+ele.created_on+'  <b>Last updated:</b> '+ele.updated_on,
-                '<br><a href="#" class="closeIssue" id="'+ele._id+'">close?</a> <a href="#" class="deleteIssue" id="'+ele._id+'">delete?</a>',
-                '</div>'
-                
-              ];
-              issues.push(single.join(''));
+            const display = $('#issueDisplay').empty();
+            data.forEach(function(issue) {
+              const status = issue.open ? 'open' : 'closed';
+              const card = $('<div>').addClass('issue ' + status);
+              card.append($('<p>').addClass('id').text('id: ' + issue._id));
+              card.append($('<h3>').text(issue.issue_title + ' (' + status + ')'));
+              card.append($('<p>').text(issue.issue_text), $('<p>').text(issue.status_text));
+              card.append($('<p>').addClass('id').text('Created by: ' + issue.created_by + '  Assigned to: ' + issue.assigned_to));
+              card.append($('<p>').addClass('id').text('Created on: ' + issue.created_on + '  Last updated: ' + issue.updated_on));
+              card.append($('<a>').attr({ href: '#', id: issue._id }).addClass('closeIssue').text('close?'));
+              card.append(' ', $('<a>').attr({ href: '#', id: issue._id }).addClass('deleteIssue').text('delete?'));
+              display.append(card);
             });
-            $('#issueDisplay').html(issues.join(''));
           }
         });
         
